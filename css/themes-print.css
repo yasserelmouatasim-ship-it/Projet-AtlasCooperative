@@ -1,0 +1,114 @@
+/* ============ DARK THEME ============ */
+:root[data-theme="dark"]{
+  --forest-950:#0A1712;
+  --forest-900:#0F241B;
+  --forest-800:#15351F;
+  --forest-600:#2E6E4E;
+  --moss-500:#5CA36B;
+  --moss-100:#1B2E20;
+  --tomato-600:#E3543A;
+  --tomato-100:#3A1F19;
+  --amber-600:#D99A34;
+  --amber-100:#3A2C13;
+  --sand-100:#14181A;
+  --sand-50:#191E20;
+  --paper:#1D2426;
+  --ink-900:#EDEFE9;
+  --ink-600:#B7BDB1;
+  --ink-400:#7C857A;
+  --line:#2C3436;
+}
+:root[data-theme="dark"] body {
+  background-color:var(--sand-100);
+}
+:root[data-theme="dark"] .login-form-wrap {
+  background:var(--sand-50);
+}
+:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select,:root[data-theme="dark"] .field textarea {
+  background:var(--paper);
+  color:var(--ink-900);
+}
+/* ============ QR / PRINT ============ */
+.qr-box {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:16px;
+  background:var(--sand-100);
+  border-radius:var(--radius-m);
+}
+.qr-box canvas,.qr-box img {
+  background:white;
+  padding:8px;
+  border-radius:6px;
+}
+@media print{
+  body * {
+  visibility:hidden;
+}
+  #print-area,#print-area * {
+  visibility:visible;
+}
+  #print-area {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  padding:24px;
+}
+}
+#print-area {
+  display:none;
+}
+.capacity-ring {
+  position:relative;
+  width:96px;
+  height:96px;
+  flex-shrink:0;
+}
+.capacity-ring svg {
+  transform:rotate(-90deg);
+}
+.capacity-ring .pct {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:15px;
+  font-family:var(--font-display);
+}
+.slider {
+  width:100%;
+  accent-color:var(--forest-600);
+}
+.toggle-switch {
+  position:relative;
+  width:42px;
+  height:24px;
+  background:var(--line);
+  border-radius:20px;
+  border:none;
+  padding:0;
+  flex-shrink:0;
+}
+.toggle-switch::after {
+  content:'';
+  position:absolute;
+  top:2px;
+  left:2px;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:white;
+  transition:.18s;
+  box-shadow:0 1px 3px rgba(0,0,0,0.3);
+}
+.toggle-switch.on {
+  background:var(--forest-600);
+}
+.toggle-switch.on::after {
+  left:20px;
+}

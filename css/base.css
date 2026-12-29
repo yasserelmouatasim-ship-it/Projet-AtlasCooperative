@@ -1,0 +1,168 @@
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --forest-950:#0F2A20;
+  --forest-900:#153A2B;
+  --forest-800:#1D4E38;
+  --forest-600:#2E6E4E;
+  --moss-500:#4C8C5B;
+  --moss-100:#E4EFE2;
+  --tomato-600:#C6402A;
+  --tomato-100:#FBE4DE;
+  --amber-600:#B9791F;
+  --amber-100:#F8ECD4;
+  --sand-100:#F6F1E6;
+  --sand-50:#FBF9F3;
+  --paper:#FFFFFF;
+  --ink-900:#1E241C;
+  --ink-600:#4B5548;
+  --ink-400:#828C7C;
+  --line:#E4DFD1;
+  --radius-s:6px;
+  --radius-m:10px;
+  --radius-l:16px;
+  --shadow-card:0 1px 2px rgba(30,36,28,0.06), 0 1px 12px rgba(30,36,28,0.05);
+  --font-display:'Fraunces', serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'Roboto Mono', monospace;
+  --font-ar:'Noto Kufi Arabic', sans-serif;
+}
+.ar {
+  font-family:var(--font-ar);
+  direction:rtl;
+  unicode-bidi:isolate;
+}
+* {
+  box-sizing:border-box;
+}
+html,body {
+  margin:0;
+  padding:0;
+}
+body{
+  font-family:var(--font-body);
+  background:var(--sand-100);
+  color:var(--ink-900);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ==================================================
+   BACKGROUND PERSONNALISÉ — 🔴 METTRE TON IMAGE BACKGROUND ICI
+   ==================================================
+   Comment utiliser :
+   1. Place ton image dans le dossier  assets/  de ton projet
+      (à côté de ce fichier HTML), par exemple : assets/background.jpg
+   2. Remplace uniquement le chemin "assets/background.jpg" ci-dessous
+      par le nom de TON fichier (ex: assets/mon-fond.jpg).
+   3. Si le fichier n'existe pas encore, aucun problème : l'application
+      continue de fonctionner normalement avec le fond de couleur uni
+      défini plus haut (body{background:var(--sand-100);}).
+   ================================================== */
+body{
+  background-image: url("../assets/backg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+/* ==================================================
+   FIN BACKGROUND PERSONNALISÉ
+   ================================================== */
+
+h1,h2,h3,.font-display {
+  font-family:var(--font-display);
+}
+button {
+  font-family:inherit;
+  cursor:pointer;
+  transition:transform .1s ease, background .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+button:active {
+  transform:scale(0.96);
+}
+a {
+  color:inherit;
+  text-decoration:none;
+}
+::selection {
+  background:var(--moss-100);
+}
+.mono {
+  font-family:var(--font-mono);
+  letter-spacing:0.01em;
+}
+/* ---- micro interactions ---- */
+@keyframes rowFlash{0%{background:var(--moss-100);}100%{background:transparent;}}
+.row-flash {
+  animation:rowFlash 1.6s ease-out;
+}
+@keyframes popIn{from{opacity:0;transform:translateY(6px) scale(0.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+.page.active {
+  animation:popIn .28s ease;
+}
+@keyframes bellShake{0%,100%{transform:rotate(0);}20%{transform:rotate(-14deg);}40%{transform:rotate(11deg);}60%{transform:rotate(-7deg);}80%{transform:rotate(4deg);}}
+.bell-shake {
+  animation:bellShake .6s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(0.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.modal {
+  animation:modalIn .22s cubic-bezier(.2,.9,.25,1);
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(24px);}to{opacity:1;transform:translateX(0);}}
+.kpi-card,.card,.table-wrap {
+  transition:box-shadow .18s ease, transform .18s ease;
+}
+.kpi-card:hover,.card:hover {
+  box-shadow:0 4px 22px rgba(30,36,28,0.09);
+}
+.nav-item {
+  transition:background .15s ease, color .15s ease, padding-left .15s ease;
+}
+.nav-item:hover {
+  padding-left:15px;
+}
+.nav-item.active {
+  position:relative;
+}
+.nav-item.active::before {
+  content:'';
+  position:absolute;
+  left:-14px;
+  top:8px;
+  bottom:8px;
+  width:3px;
+  border-radius:3px;
+  background:var(--tomato-600);
+}
+.sidebar {
+  position:sticky;
+  top:0;
+}
+.avatar {
+  transition:transform .2s ease;
+}
+.user-chip:hover .avatar {
+  transform:scale(1.08);
+}
+.icon-btn {
+  transition:transform .15s ease, border-color .15s ease;
+}
+.icon-btn:hover {
+  transform:translateY(-1px);
+  border-color:var(--forest-600);
+}
+.count-up {
+  font-variant-numeric:tabular-nums;
+}
+/* scrollbar */
+::-webkit-scrollbar {
+  width:10px;
+  height:10px;
+}
+::-webkit-scrollbar-thumb {
+  background:#C9C2AC;
+  border-radius:8px;
+}
+::-webkit-scrollbar-track {
+  background:transparent;
+}

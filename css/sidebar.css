@@ -1,0 +1,10 @@
+#sidebar.sidebar {
+  background:linear-gradient(180deg,rgba(7,30,21,.88),rgba(6,30,20,.71) 42%,rgba(5,25,18,.83)),url("../assets/photos.png") center center/cover no-repeat #10291f;
+}
+#sidebar .nav-section-label {
+  color:#d1e3d7
+}
+#sidebar .nav-item {
+  color:#fff;
+  text-shadow:0 1px 3px #092119
+}

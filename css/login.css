@@ -1,0 +1,275 @@
+/* ============ LOGIN ============ */
+#login-screen{
+  position:fixed;inset:0;
+  background-image: url("../assets/GROK.jpg");
+   
+  display:flex;align-items:center;justify-content:center;
+  z-index:500;
+  padding:24px;
+}
+.login-card{
+  background:var(--sand-50);
+  width:100%;max-width:960px;
+  border-radius:var(--radius-l);
+  overflow:hidden;
+  display:grid;grid-template-columns:1.05fr 1fr;
+  box-shadow:0 30px 80px rgba(0,0,0,0.35);
+}
+.login-visual{
+  background:linear-gradient(165deg, var(--forest-900) 0%, var(--forest-800) 55%, var(--moss-500) 130%);
+  padding:48px 40px;
+  color:var(--sand-50);
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;
+  min-height:520px;
+}
+.login-visual .rows{position:absolute;inset:0;opacity:0.15;
+  background-image:repeating-linear-gradient(180deg, transparent, transparent 22px, rgba(255,255,255,0.5) 22px, rgba(255,255,255,0.5) 23px);
+}
+.login-brand {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand-mark {
+  width:56px;
+  height:56px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-display);
+  font-weight:700;
+  color:white;
+  font-size:17px;
+  overflow:hidden;
+  flex-shrink:0;
+}
+/* ==================================================
+   LOGO PERSONNALISÉ — AJOUTER MON LOGO ICI : assets/logo.png
+   ==================================================
+   Comment utiliser :
+   1. Place ton fichier logo dans le dossier  assets/  de ton projet
+      (à côté de ce fichier HTML), sous le nom exact :  logo.png
+      => chemin final :  assets/logo.png
+   2. C'est tout : toutes les occurrences du logo dans l'application
+      (écran de connexion + barre latérale) pointent déjà vers ce
+      même fichier et se mettront à jour automatiquement.
+
+   .brand-mark     = le conteneur (34x34px, coins arrondis, sans fond
+                      imposé) qui accueille le logo, pour ne pas cacher
+                      un logo qui aurait déjà son propre fond/design.
+   .brand-logo     = l'image de ton logo. object-fit:contain conserve
+                      ses proportions d'origine sans la déformer.
+   .brand-fallback = la lettre "A" sur fond rouge, affichée
+                      automatiquement UNIQUEMENT si assets/logo.png
+                      est introuvable, pour que l'application reste
+                      toujours propre visuellement en attendant.
+   ================================================== */
+.brand-logo {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  border-radius:inherit;
+  transform:scale(1.08);
+  transform-origin:center;
+}
+.brand-fallback {
+  display:none;
+  width:100%;
+  height:100%;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-display);
+  font-weight:700;
+  color:white;
+  font-size:17px;
+  background:var(--tomato-600);
+  border-radius:inherit;
+}
+/* ================== FIN LOGO PERSONNALISÉ ================== */
+.brand-name {
+  font-family:var(--font-display);
+  font-size:19px;
+  font-weight:600;
+}
+.login-visual .headline {
+  position:relative;
+  font-size:34px;
+  line-height:1.18;
+  font-weight:500;
+  max-width:340px;
+}
+.login-visual .sub {
+  position:relative;
+  font-size:14px;
+  color:rgba(251,249,243,0.72);
+  max-width:320px;
+  line-height:1.6;
+}
+.login-stats {
+  position:relative;
+  display:flex;
+  gap:28px;
+  padding-top:8px;
+}
+.login-stats div b {
+  display:block;
+  font-family:var(--font-display);
+  font-size:26px;
+}
+.login-stats div span {
+  font-size:12px;
+  color:rgba(251,249,243,0.65);
+}
+.login-form-wrap {
+  padding:48px 44px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.login-form-wrap h2 {
+  margin:0 0 6px;
+  font-size:24px;
+  font-weight:600;
+}
+.login-form-wrap p.lead {
+  margin:0 0 28px;
+  color:var(--ink-600);
+  font-size:14px;
+}
+.field {
+  margin-bottom:16px;
+}
+.field label {
+  display:block;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-600);
+  margin-bottom:6px;
+}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border-radius:var(--radius-s);border:1px solid var(--line);
+  background:white;font-size:14px;font-family:inherit;color:var(--ink-900);
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+  outline:2px solid var(--moss-500);
+  outline-offset:1px;
+  border-color:var(--moss-500);
+}
+.role-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:20px;
+}
+.role-pick {
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-s);
+  padding:9px 10px;
+  font-size:12.5px;
+  font-weight:600;
+  background:white;
+  color:var(--ink-600);
+  text-align:left;
+  transition:.15s;
+}
+.role-pick.active {
+  border-color:var(--forest-800);
+  background:var(--moss-100);
+  color:var(--forest-900);
+}
+.btn-primary{
+  background:var(--forest-900);color:white;border:none;padding:12px 18px;border-radius:var(--radius-s);
+  font-weight:600;font-size:14.5px;width:100%;transition:.15s;
+}
+.btn-primary:hover {
+  background:var(--forest-800);
+}
+.login-foot {
+  margin-top:16px;
+  font-size:12px;
+  color:var(--ink-400);
+  text-align:center;
+}
+/* ============ AUTHENTIFICATION (ajouts — le design existant n'est pas modifié) ============ */
+html.auth-pending #login-screen{visibility:hidden;}           /* évite le flash de l'écran de connexion pendant la vérification de session */
+#login-form {
+  margin:0;
+}
+.pw-wrap {
+  position:relative;
+}
+.pw-wrap input {
+  padding-inline-end:42px;
+}
+.pw-toggle {
+  position:absolute;
+  top:0;
+  bottom:0;
+  inset-inline-end:0;
+  width:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:none;
+  color:var(--ink-400);
+  border-radius:var(--radius-s);
+  padding:0;
+}
+.pw-toggle:hover {
+  color:var(--ink-900);
+}
+.pw-toggle:focus-visible {
+  outline:2px solid var(--moss-500);
+  outline-offset:-2px;
+}
+.field input.invalid {
+  border-color:var(--tomato-600);
+}
+.btn-primary {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.btn-primary:disabled {
+  opacity:.78;
+  cursor:not-allowed;
+}
+.btn-primary:disabled:hover {
+  background:var(--forest-900);
+}
+.btn-primary .spinner {
+  display:none;
+  width:15px;
+  height:15px;
+  border:2px solid rgba(255,255,255,0.35);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:authSpin .7s linear infinite;
+}
+.btn-primary.is-loading .spinner {
+  display:inline-block;
+}
+@keyframes authSpin{to{transform:rotate(360deg);}}
+.login-error {
+  display:none;
+  margin-top:14px;
+  padding:10px 12px;
+  border-radius:var(--radius-s);
+  background:var(--tomato-100);
+  border:1px solid var(--tomato-600);
+  color:var(--tomato-600);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.45;
+}
+.login-error.show {
+  display:block;
+}
+@media (prefers-reduced-motion:reduce){.btn-primary .spinner{animation-duration:1.6s;}}
+/* ================== FIN AUTHENTIFICATION (CSS) ================== */

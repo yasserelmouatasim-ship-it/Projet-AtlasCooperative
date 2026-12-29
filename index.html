@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr" class="auth-pending">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas Gestion — Coopérative Agricole Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="css/themes-print.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/modern-theme-rtl.css">
+<link rel="stylesheet" href="css/login-layout.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/sidebar.css">
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-visual">
+      <div class="rows"></div>
+      <div class="login-brand">
+        <div class="brand-mark">
+          <!-- AJOUTER MON LOGO ICI : assets/logo.png -->
+          <img src="assets/gta.png" alt="Atlas Gestion" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <span class="brand-fallback">A</span>
+          <!-- FIN LOGO -->
+        </div>
+        <div><div class="brand-name">Atlas Gestion</div><div class="ar" style="font-size:12px;color:rgba(251,249,243,0.7);">تسيير أطلس</div></div>
+      </div>
+      <div>
+        <div class="headline">De la serre à l'expédition, chaque lot a une histoire.</div>
+        <p class="sub">Plateforme interne de gestion et de traçabilité pour la Coopérative Agricole Atlas — exploitations, production, stock et logistique réunis en un seul endroit.</p>
+        <div class="login-stats">
+          <div><b id="ls-exp">8</b><span>exploitations</span></div>
+          <div><b id="ls-ha">140 ha</b><span>sous serre</span></div>
+          <div><b id="ls-var">3</b><span>variétés suivies</span></div>
+        </div>
+        <div style="position:relative;margin-top:22px;padding-top:16px;border-top:1px solid rgba(251,249,243,0.18);font-size:12px;color:rgba(251,249,243,0.65);">
+          Direction générale — <b style="color:#fff;">Najifi lahoucine</b>
+          <div class="ar" style="margin-top:2px;">Najifi lahoucine، المدير العام</div>
+        </div>
+      </div>
+    </div>
+    <div class="login-form-wrap">
+      <!-- 🔴 PHOTO DE CETTE ZONE : assets/photos.png (voir le CSS « PHOTO DE LA ZONE BLANCHE ») -->
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h2 id="login-title" style="margin:0;">Connexion</h2>
+        <button type="button" class="btn btn-sm no-sound" onclick="setLanguage(SETTINGS.lang==='ar'?'fr':'ar')" title="Changer de langue">FR | العربية</button>
+      </div>
+      <p class="lead" id="login-lead">Choisissez un profil de démonstration pour explorer l'application selon les droits d'accès.</p>
+      <form id="login-form" novalidate autocomplete="on" onsubmit="doLogin(event)">
+        <div class="role-grid" id="role-grid"></div>
+        <div class="field">
+          <label for="login-user">Identifiant</label>
+          <input type="email" id="login-user" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="prenom.nom@coopatlas.net" oninput="clearLoginError()">
+        </div>
+        <div class="field">
+          <label for="login-pass">Mot de passe</label>
+          <div class="pw-wrap">
+            <input type="password" id="login-pass" name="password" autocomplete="current-password" placeholder="••••••••" oninput="clearLoginError()">
+            <button type="button" class="pw-toggle no-sound" id="pw-toggle" onclick="togglePasswordVisibility()" aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher / masquer le mot de passe">
+              <svg id="pw-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary no-sound" id="login-btn"><span class="spinner" aria-hidden="true"></span><span id="login-btn-label">Se connecter</span></button>
+        <div class="login-error" id="login-error" role="alert" aria-live="assertive"></div>
+      </form>
+      <div class="login-foot">Environnement de démonstration — données fictives. Stage Technicien Génie Informatique, Universiapolis Agadir.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <div class="topbar">
+        <button class="icon-btn" id="burger" style="display:none" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input id="global-search" placeholder="Rechercher un lot, un client, une commande…" oninput="onGlobalSearch(this.value)">
+        </div>
+        <div id="search-results" class="dropdown-panel" style="left:110px;"></div>
+        <div class="topbar-right">
+          <button class="btn btn-sm no-sound" onclick="setLanguage(SETTINGS.lang==='ar'?'fr':'ar')" title="Langue / اللغة">FR | العربية</button>
+          <button class="icon-btn no-sound" onclick="quickTheme()" title="Thème clair / sombre">🌓</button>
+          <div style="position:relative;">
+            <button class="icon-btn" id="notif-bell-btn" onclick="toggleDrop('notif-drop')">🔔<span class="badge-dot" id="notif-dot"></span></button>
+            <div class="dropdown-panel" id="notif-drop"></div>
+          </div>
+          <div style="position:relative;">
+            <button class="user-chip" onclick="toggleDrop('user-drop')" style="border:1px solid var(--line);">
+              <span class="avatar" id="topbar-avatar">A</span>
+              <span class="who"><b id="topbar-name">Admin</b><span id="topbar-role">Administrateur</span></span>
+            </button>
+            <div class="dropdown-panel" id="user-drop" style="width:200px;">
+              <button class="nav-item" id="user-drop-settings" style="color:var(--ink-900)" onclick="navigate('parametres')">⚙️ Paramètres</button>
+              <button class="nav-item" id="user-drop-logout" style="color:var(--tomato-600)" onclick="logout()">↩ Déconnexion</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="pages"></div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="modal-overlay"><div class="modal" id="modal-content"></div></div>
+<div class="toast-wrap" id="toast-wrap"></div>
+<div id="print-area"></div>
+
+<script src="js/core/roles-icons.js"></script>
+<script src="js/core/translations.js"></script>
+<script src="js/core/state-settings.js"></script>
+<script src="js/core/sounds.js"></script>
+<script src="js/data/demo.js"></script>
+<script src="js/data/calculations.js"></script>
+<script src="js/auth/providers.js"></script>
+<script src="js/auth/login.js"></script>
+<script src="js/auth/session.js"></script>
+<script src="js/auth/profiles.js"></script>
+<script src="js/ui/navigation.js"></script>
+<script src="js/ui/notifications.js"></script>
+<script src="js/ui/search.js"></script>
+<script src="js/ui/modal.js"></script>
+<script src="js/ui/pages.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/ui/tables.js"></script>
+<script src="js/pages/exploitations.js"></script>
+<script src="js/pages/produits.js"></script>
+<script src="js/pages/clients.js"></script>
+<script src="js/pages/destinations.js"></script>
+<script src="js/pages/certifications.js"></script>
+<script src="js/pages/palettes.js"></script>
+<script src="js/pages/chambre-froide.js"></script>
+<script src="js/pages/utilisateurs.js"></script>
+<script src="js/pages/parametres.js"></script>
+<script src="js/pages/recoltes.js"></script>
+<script src="js/pages/lots.js"></script>
+<script src="js/pages/tracabilite.js"></script>
+<script src="js/pages/tri-calibrage.js"></script>
+<script src="js/pages/conditionnement.js"></script>
+<script src="js/pages/stock.js"></script>
+<script src="js/pages/commandes.js"></script>
+<script src="js/pages/expeditions.js"></script>
+<script src="js/pages/rapports.js"></script>
+<script src="js/pages/historique.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

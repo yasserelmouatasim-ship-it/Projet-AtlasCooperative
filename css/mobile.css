@@ -1,0 +1,41 @@
+/* ==================================================
+   MENU MOBILE (burger) — écran < 980 px
+   ================================================== */
+@media (max-width:980px){
+  #burger{display:flex!important;}                                   /* le bouton ☰ est toujours visible sur petit écran */
+  .sidebar {
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:-270px;
+  width:250px;
+  z-index:300;
+  transition:left .25s ease,right .25s ease,box-shadow .25s;
+}
+  .sidebar.open {
+  left:0;
+  box-shadow:0 0 60px rgba(0,0,0,.55);
+}
+  [dir="rtl"] .sidebar {
+  left:auto;
+  right:-270px;
+}
+  [dir="rtl"] .sidebar.open {
+  right:0;
+}
+  .shell:has(.sidebar.open)::after{content:'';position:fixed;inset:0;background:rgba(8,24,18,.55);backdrop-filter:blur(2px);z-index:250;}  /* fond assombri derrière le menu */
+  .topbar {
+  padding:10px 14px;
+  gap:8px;
+}
+  .search-box {
+  min-width:0;
+}
+  .user-chip .who {
+  display:none;
+}
+  .page {
+  padding:18px 14px 50px;
+}
+}
+/* ================== FIN MENU MOBILE ================== */
